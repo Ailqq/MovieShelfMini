@@ -13,7 +13,6 @@ namespace MovieShelfMini.Data.Migrations
     [DbContext(typeof(MovieDbContext))]
     partial class MovieDbContextModelSnapshot : ModelSnapshot
     {
-        
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
@@ -154,6 +153,5 @@ namespace MovieShelfMini.Data.Migrations
                 });
 #pragma warning restore 612, 618
         }
-        
     }
 }

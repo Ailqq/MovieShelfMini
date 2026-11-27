@@ -22,6 +22,9 @@ namespace MovieShelfMini.WEB
                     x => x.MigrationsAssembly("MovieShelfMini.Data")));
 
             builder.Services.AddScoped<IMovieService, MovieService>();
+            builder.Services.AddScoped<IDirectorService, DirectorService>();
+            builder.Services.AddScoped<IViewerService, ViewerService>();
+            builder.Services.AddScoped<IRentalService, RentalService>();
 
             var app = builder.Build();
             using (var scope = app.Services.CreateScope())
