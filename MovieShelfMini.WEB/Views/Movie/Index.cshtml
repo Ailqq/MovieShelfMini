@@ -1,44 +1,46 @@
 ﻿
-@using MovieShelfMini.Data.Entities
-@model IEnumerable<Movie>
 
+@using MovieShelfMini.WEB.Models.Movies
+@model MoviesIndexViewModel
 @{
     ViewData["Title"] = "Филми";
 }
 
-<h1>Филми</h1>
+<h1>Филми в колекцията</h1>
 
 <a asp-controller="Movie"
-asp-action="Create"
-class="btn btn-primary ">
+   asp-action="Create"
+   class="btn btn-primary">
     Добави нов филм
 </a>
 
-@if (Model is null || !Model.Any())
+@if (!Model.Movies.Any())
 {
-        <p>Все още няма добавени филми.</p>
+    <p>Все още няма добавени филми.</p>
 }
 else
 {
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Заглавие</th>
-                    <th>Жанр</th>
-                    <th>Година</th>
-                    <th>Продължителност (мин)</th>
-                </tr>
-            </thead>
-            <tbody>
-            @foreach (var movie in Model)
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Заглавие</th>
+                <th>Режисьор</th>
+                <th>Жанр</th>
+                <th>Година</th>
+                <th>Продължителност (мин)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in Model.Movies)
             {
-                        <tr>
-                            <td>@movie.Title</td>
-                            <td>@movie.Genre</td>
-                            <td>@movie.Year</td>
-                            <td>@movie.Duration</td>
-                        </tr>
+                <tr>
+                    <td>@movie.Title</td>
+                    <td>@movie.DirectorName</td>
+                    <td>@movie.Genre</td>
+                    <td>@movie.Year</td>
+                    <td>@movie.Duration</td>
+                </tr>
             }
-            </tbody>
-        </table>
+        </tbody>
+    </table>
 }

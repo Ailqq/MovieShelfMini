@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc;
 using MovieShelfMini.Services.Contracts;
+using MovieShelfMini.WEB.Models.Rentals;
 
 namespace MovieShelfMini.WEB.Controllers
 {
@@ -22,8 +23,12 @@ namespace MovieShelfMini.WEB.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var rentals = await _rentalService.GetAll();
-            return View(rentals);
+            var model = new RentalsIndexViewModel
+            {
+                Rentals = await _rentalService.GetAll()
+            };
+
+            return View(model);
         }
 
         [HttpGet]

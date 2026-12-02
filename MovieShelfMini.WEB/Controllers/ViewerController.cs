@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MovieShelfMini.Services.Contracts;
+using MovieShelfMini.WEB.Models.Viewers;
 
 namespace MovieShelfMini.WEB.Controllers
 {
@@ -14,8 +15,12 @@ namespace MovieShelfMini.WEB.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var viewers = await _viewerService.GetAll();
-            return View(viewers);
+            var model = new ViewersIndexViewModel
+            {
+                Viewers = await _viewerService.GetAll()
+            };
+
+            return View(model);
         }
 
         [HttpGet]
