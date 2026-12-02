@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using MovieShelfMini.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
+using MovieShelfMini.Services.DTOs.Directors;
 
 namespace MovieShelfMini.Services
 {
@@ -19,10 +20,16 @@ namespace MovieShelfMini.Services
             _context = context;
         }
 
-        public async Task<IEnumerable<Director>> GetAll()
+        public  Task<List<DirectorsIndexDto>> GetAll()
         {
-            return await _context.Directors
-                .Include(d => d.Movies)
+            return _context.Directors
+                .OrderBy(d => d.Name)
+                .Select(d => new DirectorsIndexDto
+                {
+                    DirectorId = d.DirectorId,
+                    Name = d.Name,
+                    MoviesCount = d.Movies.Count
+                })
                 .ToListAsync();
         }
 

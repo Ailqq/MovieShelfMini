@@ -1,4 +1,5 @@
 ﻿using MovieShelfMini.Data.Entities;
+using MovieShelfMini.Services.DTOs.Directors;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ namespace MovieShelfMini.Services.Contracts
 {
     public interface IDirectorService
     {
-        Task<IEnumerable<Director>> GetAll();
+        Task<List<DirectorsIndexDto>> GetAll();
         Task Create(string name);
     }
 }

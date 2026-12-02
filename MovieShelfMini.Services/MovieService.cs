@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using MovieShelfMini.Data;
 using MovieShelfMini.Data.Entities;
 using MovieShelfMini.Services.Contracts;
+using MovieShelfMini.Services.DTOs.Movies;
 
 
 namespace MovieShelfMini.Services
@@ -51,12 +52,20 @@ namespace MovieShelfMini.Services
             await _db.SaveChangesAsync();
         }
 
-        public Task<List<Movie>> GetAll()
+        public Task<List<MoviesIndexDto>> GetAll()
         {
             return _db.Movies
-                .Include(m => m.Director)
-                .OrderBy(m => m.Title)
-                .ToListAsync();
+                 .OrderBy(m => m.Title)
+                 .Select(m => new MoviesIndexDto
+                 {
+                     MovieId = m.MovieId,
+                     Title = m.Title,
+                     DirectorName = m.Director.Name,
+                     Genre = m.Genre,
+                     Year = m.Year,
+                     Duration = m.Duration
+                 })
+                 .ToListAsync();
         }
     }
 }

@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using MovieShelfMini.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
+using MovieShelfMini.Services.DTOs.Rentals;
 
 namespace MovieShelfMini.Services
 {
@@ -19,12 +20,20 @@ namespace MovieShelfMini.Services
             _context = context;
         }
 
-        public async Task<IEnumerable<Rental>> GetAll()
+        public Task<List<RentalsIndexDto>> GetAll()
         {
-            return await _context.Rentals
-                .Include(r => r.Movie)
-                .Include(r => r.Viewer)
-                .ToListAsync();
+            return _context.Rentals
+                 .OrderByDescending(r => r.RentalDate)
+                 .Select(r => new RentalsIndexDto
+                 {
+                     MovieId = r.MovieId,
+                     ViewerId = r.ViewerId,
+                     MovieTitle = r.Movie.Title,
+                     ViewerFullName = r.Viewer.FullName,
+                     RentalDate = r.RentalDate,
+                     ReturnDate = r.ReturnDate
+                 })
+                 .ToListAsync();
         }
 
         public async Task Create(Guid movieId, Guid viewerId, DateTime rentalDate)
