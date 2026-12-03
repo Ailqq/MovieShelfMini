@@ -11,6 +11,6 @@ namespace MovieShelfMini.Services.Contracts
     public interface IViewerService
     {
         Task<List<ViewersIndexDto>> GetAll();
-        Task Create(string fullName);
+        Task Create(ViewersCreateDto dto);
     }
 }

@@ -33,12 +33,12 @@ namespace MovieShelfMini.Services
                 .ToListAsync();
         }
 
-        public async Task Create(string fullName)
+        public async Task Create(ViewersCreateDto dto)
         {
             var viewer = new Viewer
             {
                 ViewerId = Guid.NewGuid(),
-                FullName = fullName
+                FullName = dto.FullName
             };
 
             await _context.Viewers.AddAsync(viewer);

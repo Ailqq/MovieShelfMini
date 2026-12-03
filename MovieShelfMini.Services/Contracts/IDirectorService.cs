@@ -11,6 +11,6 @@ namespace MovieShelfMini.Services.Contracts
     public interface IDirectorService
     {
         Task<List<DirectorsIndexDto>> GetAll();
-        Task Create(string name);
+        Task Create(DirectorsCreateDto dto);
     }
 }

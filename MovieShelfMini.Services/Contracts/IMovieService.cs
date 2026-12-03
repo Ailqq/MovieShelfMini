@@ -12,6 +12,6 @@ namespace MovieShelfMini.Services.Contracts
     {
         Task<List<MoviesIndexDto>> GetAll();
 
-        Task Create(string title, string director, string genre, int year, int duration);
+        Task Create(MoviesCreateDto dto);
     }
 }

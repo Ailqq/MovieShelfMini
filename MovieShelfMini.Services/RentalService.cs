@@ -36,13 +36,13 @@ namespace MovieShelfMini.Services
                  .ToListAsync();
         }
 
-        public async Task Create(Guid movieId, Guid viewerId, DateTime rentalDate)
+        public async Task Create(RentalsCreateDto dto)
         {
             var rental = new Rental
             {
-                MovieId = movieId,
-                ViewerId = viewerId,
-                RentalDate = rentalDate,
+                MovieId = dto.MovieId,
+                ViewerId = dto.ViewerId,
+                RentalDate = dto.RentalDate,
                 ReturnDate = null
             };
 

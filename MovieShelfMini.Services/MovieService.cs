@@ -21,17 +21,17 @@ namespace MovieShelfMini.Services
             _db = context;
         }
 
-        public async Task Create(string title, string director, string genre, int year, int duration)
+        public async Task Create(MoviesCreateDto dto)
         {
             var existingDirector = await _db.Directors
-                .FirstOrDefaultAsync(d => d.Name == director);
+                .FirstOrDefaultAsync(d => d.Name ==dto.DirectorName);
 
             if (existingDirector is null)
             {
                 existingDirector = new Director
                 {
                     DirectorId = Guid.NewGuid(),
-                    Name = director
+                    Name = dto.DirectorName
                 };
 
                 _db.Directors.Add(existingDirector);
@@ -40,10 +40,10 @@ namespace MovieShelfMini.Services
             var movie = new Movie
             {
                 MovieId = Guid.NewGuid(),
-                Title = title,
-                Genre = genre,
-                Year = year,
-                Duration = duration,
+                Title = dto.Title,
+                Genre = dto.Genre,
+                Year = dto.Year,
+                Duration = dto.Duration,
                 DirectorId = existingDirector.DirectorId,
                 Director = existingDirector
             };

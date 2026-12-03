@@ -11,7 +11,7 @@ namespace MovieShelfMini.Services.Contracts
     public interface IRentalService
     {
         Task<List<RentalsIndexDto>> GetAll();
-        Task Create(Guid movieId, Guid viewerId, DateTime rentalDate);
+        Task Create(RentalsCreateDto dto);
         Task ReturnMovie(Guid movieId, Guid viewerId, DateTime returnDate);
     }
 }

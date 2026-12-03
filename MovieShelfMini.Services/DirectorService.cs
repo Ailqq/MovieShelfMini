@@ -33,12 +33,12 @@ namespace MovieShelfMini.Services
                 .ToListAsync();
         }
 
-        public async Task Create(string name)
+        public async Task Create(DirectorsCreateDto dto)
         {
             var director = new Director
             {
                 DirectorId = Guid.NewGuid(),
-                Name = name
+                Name = dto.Name
             };
 
             await _context.Directors.AddAsync(director);
