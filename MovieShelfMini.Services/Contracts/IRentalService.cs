@@ -13,5 +13,7 @@ namespace MovieShelfMini.Services.Contracts
         Task<List<RentalsIndexDto>> GetAll();
         Task Create(RentalsCreateDto dto);
         Task ReturnMovie(Guid movieId, Guid viewerId, DateTime returnDate);
+
+        Task<bool> RentalExists(Guid movieId, Guid viewerId);
     }
 }

@@ -44,5 +44,9 @@ namespace MovieShelfMini.Services
             await _context.Viewers.AddAsync(viewer);
             await _context.SaveChangesAsync();
         }
+        public async Task<bool> ViewerExists(string fullName)
+        {
+            return await _context.Viewers.AnyAsync(v => v.FullName == fullName);
+        }
     }
 }

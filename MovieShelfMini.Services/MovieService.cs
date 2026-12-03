@@ -67,5 +67,10 @@ namespace MovieShelfMini.Services
                  })
                  .ToListAsync();
         }
+        public Task<bool> MovieExists(string title, int year)
+        {
+            return _db.Movies
+                .AnyAsync(m => m.Title == title && m.Year == year);
+        }
     }
 }

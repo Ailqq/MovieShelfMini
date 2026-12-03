@@ -12,5 +12,6 @@ namespace MovieShelfMini.Services.Contracts
     {
         Task<List<ViewersIndexDto>> GetAll();
         Task Create(ViewersCreateDto dto);
+        Task<bool> ViewerExists(string fullName);
     }
 }

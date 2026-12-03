@@ -13,5 +13,7 @@ namespace MovieShelfMini.Services.Contracts
         Task<List<MoviesIndexDto>> GetAll();
 
         Task Create(MoviesCreateDto dto);
+
+        Task<bool> MovieExists(string title, int year);
     }
 }

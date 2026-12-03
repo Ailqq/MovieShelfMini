@@ -12,5 +12,7 @@ namespace MovieShelfMini.Services.Contracts
     {
         Task<List<DirectorsIndexDto>> GetAll();
         Task Create(DirectorsCreateDto dto);
+
+        Task<bool> DirectorExists(string name);
     }
 }

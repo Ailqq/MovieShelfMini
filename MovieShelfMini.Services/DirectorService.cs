@@ -44,5 +44,9 @@ namespace MovieShelfMini.Services
             await _context.Directors.AddAsync(director);
             await _context.SaveChangesAsync();
         }
+        public async Task<bool> DirectorExists(string name)
+        {
+            return await _context.Directors.AnyAsync(d => d.Name == name);
+        }
     }
 }

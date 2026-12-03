@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using MovieShelfMini.Services.Contracts;
+using MovieShelfMini.Services.DTOs.Viewers;
 using MovieShelfMini.WEB.Models.Viewers;
 
 namespace MovieShelfMini.WEB.Controllers
@@ -7,10 +9,11 @@ namespace MovieShelfMini.WEB.Controllers
     public class ViewerController:Controller
     {
         private readonly IViewerService _viewerService;
-
-        public ViewerController(IViewerService viewerService)
+        private readonly IMapper _mapper;
+        public ViewerController(IViewerService viewerService, IMapper mapper)
         {
             _viewerService = viewerService;
+            _mapper = mapper;
         }
 
         public async Task<IActionResult> Index()
@@ -26,20 +29,30 @@ namespace MovieShelfMini.WEB.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            return View();
+            var model = new ViewersCreateViewModel();
+            return View(model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(string fullName)
+        public async Task<IActionResult> Create(ViewersCreateViewModel model)
         {
-            if (string.IsNullOrWhiteSpace(fullName))
+            if (!ModelState.IsValid)
             {
-                ModelState.AddModelError(nameof(fullName), "Пълното име на зрителя е задължително.");
-                return View();
+                return View(model);
             }
 
-            await _viewerService.Create(fullName.Trim());
+            if (await _viewerService.ViewerExists(model.FullName))
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Зрител с това име вече съществува.");
+                return View(model);
+            }
+
+            var viewerDto = _mapper.Map<ViewersCreateDto>(model);
+            await _viewerService.Create(viewerDto);
+
             return RedirectToAction(nameof(Index));
         }
     }

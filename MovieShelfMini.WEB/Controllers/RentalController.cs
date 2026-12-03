@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using MovieShelfMini.Services.Contracts;
 using MovieShelfMini.WEB.Models.Rentals;
+using AutoMapper;
+using MovieShelfMini.Services.DTOs.Rentals;
 
 namespace MovieShelfMini.WEB.Controllers
 {
@@ -10,15 +12,17 @@ namespace MovieShelfMini.WEB.Controllers
         private readonly IRentalService _rentalService;
         private readonly IMovieService _movieService;
         private readonly IViewerService _viewerService;
+        private readonly IMapper _mapper;
 
         public RentalController(
             IRentalService rentalService,
             IMovieService movieService,
-            IViewerService viewerService)
+            IViewerService viewerService,IMapper mapper)
         {
             _rentalService = rentalService;
             _movieService = movieService;
-            _viewerService = viewerService;
+            _viewerService = viewerService; 
+            _mapper = mapper;
         }
 
         public async Task<IActionResult> Index()
@@ -35,30 +39,42 @@ namespace MovieShelfMini.WEB.Controllers
         public async Task<IActionResult> Create()
         {
             await PopulateSelectLists();
-            return View();
+            var model = new RentalsCreateViewModel();
+            return View(model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Guid movieId, Guid viewerId, DateTime? rentalDate)
+        public async Task<IActionResult> Create(RentalsCreateViewModel model)
         {
-            if (movieId == Guid.Empty)
+            if (model.MovieId == Guid.Empty)
             {
-                ModelState.AddModelError(nameof(movieId), "Изберете филм.");
+                ModelState.AddModelError(nameof(model.MovieId), "Изберете филм.");
             }
 
-            if (viewerId == Guid.Empty)
+            if (model.ViewerId == Guid.Empty)
             {
-                ModelState.AddModelError(nameof(viewerId), "Изберете зрител.");
+                ModelState.AddModelError(nameof(model.ViewerId), "Изберете зрител.");
             }
 
             if (!ModelState.IsValid)
             {
-                await PopulateSelectLists(movieId, viewerId);
-                return View();
+                await PopulateSelectLists(model.MovieId, model.ViewerId);
+                return View(model);
             }
 
-            await _rentalService.Create(movieId, viewerId, rentalDate ?? DateTime.UtcNow);
+            if (await _rentalService.RentalExists(model.MovieId, model.ViewerId))
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Този зрител вече има регистриран наем за този филм.");
+                await PopulateSelectLists(model.MovieId, model.ViewerId);
+                return View(model);
+            }
+
+            var rentalDto = _mapper.Map<RentalsCreateDto>(model);
+            await _rentalService.Create(rentalDto);
+
             return RedirectToAction(nameof(Index));
         }
 

@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-
+using MovieShelfMini.WEB.Validation.MovieValidations;
 namespace MovieShelfMini.WEB.Models.Movies
 {
     public class MoviesCreateViewModel
@@ -20,7 +20,7 @@ namespace MovieShelfMini.WEB.Models.Movies
         public string Genre { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Годината е задължителна.")]
-        [Range(1888, 2100, ErrorMessage = "Годината трябва да е между 1888 и 2100.")]
+        [ReleaseYear(1888)]
         [Display(Name = "Година")]
         public int Year { get; set; } = DateTime.Now.Year;
 

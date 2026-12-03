@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using MovieShelfMini.Services.Contracts;
+using MovieShelfMini.Services.DTOs.Movies;
 using MovieShelfMini.WEB.Models.Movies;
 
 namespace MovieShelfMini.WEB.Controllers
@@ -7,10 +9,12 @@ namespace MovieShelfMini.WEB.Controllers
     public class MovieController:Controller
     {
         private readonly IMovieService _movieService;
+        private readonly IMapper _mapper;
 
-        public MovieController(IMovieService movieService)
+        public MovieController(IMovieService movieService, IMapper mapper)
         {
             _movieService = movieService;
+            _mapper = mapper;
         }
 
         public async Task<IActionResult> Index()
@@ -26,19 +30,30 @@ namespace MovieShelfMini.WEB.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            return View();
+            var model = new MoviesCreateViewModel();
+            return View(model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(string title, string director, string genre, int year, int duration)
+        public async Task<IActionResult> Create(MoviesCreateViewModel model)
         {
-            if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(director))
+            if (!ModelState.IsValid)
             {
-                return View();
+                return View(model);
             }
 
-            await _movieService.Create(title, director, genre, year, duration);
+            if (await _movieService.MovieExists(model.Title, model.Year))
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Филм с това заглавие и година вече съществува.");
+                return View(model);
+            }
+
+            var movieDto = _mapper.Map<MoviesCreateDto>(model);
+            await _movieService.Create(movieDto);
+
             return RedirectToAction(nameof(Index));
         }
     }

@@ -63,5 +63,10 @@ namespace MovieShelfMini.Services
                 await _context.SaveChangesAsync();
             }
         }
+        public async Task<bool> RentalExists(Guid movieId, Guid viewerId)
+        {
+            return await _context.Rentals
+                .AnyAsync(r => r.MovieId == movieId && r.ViewerId == viewerId);
+        }
     }
 }

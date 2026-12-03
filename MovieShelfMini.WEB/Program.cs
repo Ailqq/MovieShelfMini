@@ -26,6 +26,8 @@ namespace MovieShelfMini.WEB
             builder.Services.AddScoped<IViewerService, ViewerService>();
             builder.Services.AddScoped<IRentalService, RentalService>();
 
+            builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
+
             var app = builder.Build();
             using (var scope = app.Services.CreateScope())
             {
