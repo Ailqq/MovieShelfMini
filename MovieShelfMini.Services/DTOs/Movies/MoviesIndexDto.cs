@@ -16,3 +16,4 @@ namespace MovieShelfMini.Services.DTOs.Movies
         public int Duration { get; set; }
     }
 }
+

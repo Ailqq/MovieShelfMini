@@ -6,11 +6,12 @@ using MovieShelfMini.WEB.Models.Directors;
 using MovieShelfMini.WEB.Models.Movies;
 using MovieShelfMini.WEB.Models.Rentals;
 using MovieShelfMini.WEB.Models.Viewers;
+using AutoMapper;
 
 
 namespace MovieShelfMini.WEB.Mapings
 {
-    public class WebProfile
+    public class WebProfile:Profile
     {
         public WebProfile()
         {

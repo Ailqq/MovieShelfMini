@@ -1,30 +1,50 @@
 ﻿
-<form method="post" action="create">
-    @Html.AntiForgeryToken()
-    <div class="form-group">
-        <label for="movie_title">Заглавие на филм</label>
-        <input type="text" class="form-control" name="title" id="movie_title" placeholder="въведете името на филма тук">
+@using MovieShelfMini.WEB.Models.Movies
+@model MoviesCreateViewModel
+
+@{
+    ViewData["Title"] = "Добавяне на филм";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-controller="Movie" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
     </div>
 
-    <div class="form-group">
-        <label for="movie_director">Режисьор</label>
-        <input type="text" class="form-control" name="director" id="movie_director">
+    <div class="mb-3">
+        <label asp-for="DirectorName" class="form-label"></label>
+        <input asp-for="DirectorName" class="form-control" />
+        <span asp-validation-for="DirectorName" class="text-danger"></span>
     </div>
 
-    <div class="form-group">
-        <label for="movie_genre">Жанр</label>
-        <input type="text" class="form-control" name="genre" id="movie_genre">
+    <div class="mb-3">
+        <label asp-for="Genre" class="form-label"></label>
+        <input asp-for="Genre" class="form-control" />
+        <span asp-validation-for="Genre" class="text-danger"></span>
     </div>
 
-    <div class="form-group">
-        <label for="movie_year">Година</label>
-        <input type="number" class="form-control" name="year" id="movie_year">
+    <div class="mb-3">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" />
+        <span asp-validation-for="Year" class="text-danger"></span>
     </div>
 
-    <div class="form-group">
-        <label for="movie_duration">Продължителност (мин)</label>
-        <input type="number" class="form-control" name="duration" id="movie_duration">
+    <div class="mb-3">
+        <label asp-for="Duration" class="form-label"></label>
+        <input asp-for="Duration" class="form-control" />
+        <span asp-validation-for="Duration" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary my-3">Запази</button>
+    <button type="submit" class="btn btn-primary">Добави филм</button>
+    <a asp-action="Index" class="btn btn-secondary">Към списъка</a>
 </form>
+
+@section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+}
