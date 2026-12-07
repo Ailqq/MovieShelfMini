@@ -24,7 +24,7 @@ namespace MovieShelfMini.Services
         public async Task Create(MoviesCreateDto dto)
         {
             var existingDirector = await _db.Directors
-                .FirstOrDefaultAsync(d => d.Name ==dto.DirectorName);
+                .FirstOrDefaultAsync(d => d.Name == dto.DirectorName);
 
             if (existingDirector is null)
             {
@@ -71,6 +71,75 @@ namespace MovieShelfMini.Services
         {
             return _db.Movies
                 .AnyAsync(m => m.Title == title && m.Year == year);
+        }
+        public Task<MoviesUpdateDto?> GetById(Guid id)
+        {
+            return _db.Movies
+                .Where(m => m.MovieId == id)
+                .Select(m => new MoviesUpdateDto
+                {
+                    Title = m.Title,
+                    DirectorName = m.Director.Name,
+                    Genre = m.Genre,
+                    Year = m.Year,
+                    Duration = m.Duration
+                })
+                .FirstOrDefaultAsync();
+        }
+        public async Task<bool> Delete(Guid id)
+        {
+            var movieToDelete = await _db.Movies
+                .FirstOrDefaultAsync(m => m.MovieId == id);
+
+            if (movieToDelete is null)
+            {
+                return false;
+            }
+
+            _db.Movies.Remove(movieToDelete);
+            await _db.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> Update(Guid id, MoviesUpdateDto dto)
+        {
+            var movieToUpdate = await _db.Movies
+                .FirstOrDefaultAsync(m => m.MovieId == id);
+
+            if (movieToUpdate is null)
+            {
+                return false;
+            }
+
+            if ((dto.Title != movieToUpdate.Title || dto.Year != movieToUpdate.Year)
+                && await MovieExists(dto.Title, dto.Year))
+            {
+                return false;
+            }
+
+            var existingDirector = await _db.Directors
+                .FirstOrDefaultAsync(d => d.Name == dto.DirectorName);
+
+            if (existingDirector is null)
+            {
+                existingDirector = new Director
+                {
+                    DirectorId = Guid.NewGuid(),
+                    Name = dto.DirectorName
+                };
+
+                _db.Directors.Add(existingDirector);
+            }
+
+            movieToUpdate.Title = dto.Title;
+            movieToUpdate.Genre = dto.Genre;
+            movieToUpdate.Year = dto.Year;
+            movieToUpdate.Duration = dto.Duration;
+            movieToUpdate.DirectorId = existingDirector.DirectorId;
+            movieToUpdate.Director = existingDirector;
+
+            await _db.SaveChangesAsync();
+            return true;
         }
     }
 }
